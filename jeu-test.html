@@ -290,11 +290,11 @@ const pc=n=>'+'+n+' %';
 const dim=(n,a,b,k)=>Math.min(n,k)*a+Math.max(0,n-k)*b;
 const N=[
 ['a0','d',320,500,'Épée en bois',null,1,0,1,'Ton arme de départ.',()=>'5 dégâts'],
-['a1','d',320,416,'Épée en pierre','a0',1,120,1,'Lourde, mais plus solide que le bois.',()=>'9 dégâts'],
-['a2','d',320,332,'Épée en fer','a1',1,350,1,'Une vraie lame d’aventurier.',()=>'16 dégâts'],
-['a3','d',320,248,'Épée en acier','a2',1,850,1,'Très tranchante.',()=>'28 dégâts'],
-['a4','d',320,164,'Épée de flammes','a3',1,1800,1,'Elle brûle les monstres touchés.',()=>'48 dégâts'],
-['a5','d',320,80,'Lame du Roi','a4',1,3800,1,'Forgée avec la couronne du Roi des Rats.',()=>'80 dégâts'],
+['a1','d',320,416,'Épée en pierre','a0',1,200,1,'Lourde, mais plus solide que le bois.',()=>'9 dégâts'],
+['a2','d',320,332,'Épée en fer','a1',1,600,1,'Une vraie lame d’aventurier.',()=>'16 dégâts'],
+['a3','d',320,248,'Épée en acier','a2',1,1400,1,'Très tranchante.',()=>'28 dégâts'],
+['a4','d',320,164,'Épée de flammes','a3',1,3000,1,'Elle brûle les monstres touchés.',()=>'48 dégâts'],
+['a5','d',320,80,'Lame du Roi','a4',1,6300,1,'Forgée avec la couronne du Roi des Rats.',()=>'80 dégâts'],
 ['deg','d',200,470,'Dégâts','a0',10,30,1.35,'Tous tes coups font plus mal.',n=>pc(dim(n,10,3,8))+' de dégâts'],
 ['vat','d',90,400,'Vitesse d’attaque','deg',8,45,1.4,'Tu frappes plus souvent.',n=>pc(dim(n,8,3,6))+' de vitesse d’attaque'],
 ['por','d',90,290,'Portée','vat',4,70,1.6,'Ton arme touche de plus loin.',n=>pc(n*10)+' de portée'],
@@ -317,7 +317,7 @@ const N=[
 ['int','e',550,950,'Intérêts','cof',4,150,1.6,'Tu gagnes un bonus sur les pièces gardées (200 maximum).',n=>pc(n*4)+' à la fin de chaque salle'],
 ['mar','e',425,790,'Marchandage','but',5,80,1.5,'Le vendeur baisse tous ses prix.',n=>'−'+n*5+' % sur les prix'],
 ['aim','e',425,900,'Aimant','mar',3,60,1.6,'Les pièces viennent toutes seules vers toi.',n=>'attire à '+n*2+' cases'],
-['a6','d',320,-4,'Arme légendaire','a5',1,8000,1,'La plus puissante du donjon.',()=>'105 dégâts'],
+['a6','d',320,-4,'Arme légendaire','a5',1,13000,1,'La plus puissante du donjon.',()=>'105 dégâts'],
 ['bos','d',-20,400,'Tueur de boss','vat',5,120,1.5,'Tu fais plus mal aux boss.',n=>pc(dim(n,12,4,2))+' de dégâts aux boss'],
 ['col','e',660,730,'Collecteur','dou',5,110,1.5,'Tu rapportes plus d’âmes au campement.',n=>pc(n*8)+' d’âmes'],
 ['ran','e',660,840,'Prime de salle','cof',5,100,1.5,'Tu gagnes des pièces à chaque salle terminée.',n=>'+'+n*8+' pièces par salle'],
@@ -466,7 +466,7 @@ D.chemin=(V,b,NB4,R0,pas5)=>{const DR=134,PL=V.map((v,i)=>brin(v,i)),place=PL.ma
  for(const q of c){const m=c.filter(w=>w.n===q.n);q.rang=m.length>1?' '+ROM[m.indexOf(q)+1]:''}return croit(c)}
   // Les cases d'une branche vont de la moins chère à la plus chère, et chaque prix dépasse toujours le précédent. « blo » se paie en pièces : il reste devant.
   function croit(c){const file={},t=c.map((q,i)=>{(file[q.n.id]??=[]).push(q);let s=0;for(let l=i&&c.slice(0,i).reduce((m,w)=>w.n===q.n?w.a:m,0);l<q.a;l++)s+=(q.n.cost??q.n.cout)*q.n.up**l;return[q.n.id==='blo'?-1:s,i]}).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([p,i])=>{const q=file[c[i].n.id].shift();q.p=Math.max(0,p);return q});
-   let v=0;t.forEach((q,i)=>{q.pre=t[i-1]||null;if(!q.p)return;if(pas5)q.p*=.5+.9*i/(t.length-1);q.p=pas5?Math.max(Math.round(q.p/5)*5,v?Math.ceil((v*1.1+10)/5)*5:0):Math.max(Math.round(q.p),v?v+Math.max(1,Math.round(v*.06)):0);v=q.p});return t}};
+   let v=0;t.forEach((q,i)=>{q.pre=t[i-1]||null;if(!q.p)return;if(pas5&&!/^a\d$/.test(q.n.id))q.p*=.5+.9*i/(t.length-1);q.p=pas5?Math.max(Math.round(q.p/5)*5,v?Math.ceil((v*1.1+10)/5)*5:0):Math.max(Math.round(q.p),v?v+Math.max(1,Math.round(v*.06)):0);v=q.p});return t}};
 D.trait=(q,M)=>{if(!q.pre)return`M${M} ${M}L${q.x} ${q.y}`;const a=q.pre,X=(a.x+q.x)/2,Y=(a.y+q.y)/2,l=Math.hypot(X-M,Y-M)||1;return`M${a.x} ${a.y}Q${(X+(X-M)/l*22).toFixed(1)} ${(Y+(Y-M)/l*22).toFixed(1)} ${q.x} ${q.y}`};
 D.titre=(V,i,M,co)=>{const a=-Math.PI/2+i*2*Math.PI/V.length;return`<h3 class="vn" style="left:${Math.round(M+Math.cos(a)*122)}px;top:${Math.round(M+Math.sin(a)*122)}px;color:${co}">${V[i][0]}</h3>`};
 D.coeur=(M,f)=>`<circle cx="${M}" cy="${M}" r="58" fill="#160e24" stroke="#5b4674" stroke-width="3"/><path d="M${M} ${M-44}l44 44-44 44-44-44z" fill="#f3e6d6"/><path d="M${M} ${M-32}l32 32-32 32-32-32z" fill="${f}"/>`;
