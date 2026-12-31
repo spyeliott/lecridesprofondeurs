@@ -466,7 +466,7 @@ D.chemin=(V,b,NB4,R0,pas5)=>{const DR=134,PL=V.map((v,i)=>brin(v,i)),place=PL.ma
  for(const q of c){const m=c.filter(w=>w.n===q.n);q.rang=m.length>1?' '+ROM[m.indexOf(q)+1]:''}return croit(c)}
   // Les cases d'une branche vont de la moins chère à la plus chère, et chaque prix dépasse toujours le précédent. « blo » se paie en pièces : il reste devant.
   function croit(c){const file={},t=c.map((q,i)=>{(file[q.n.id]??=[]).push(q);let s=0;for(let l=i&&c.slice(0,i).reduce((m,w)=>w.n===q.n?w.a:m,0);l<q.a;l++)s+=(q.n.cost??q.n.cout)*q.n.up**l;return[q.n.id==='blo'?-1:s,i]}).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(([p,i])=>{const q=file[c[i].n.id].shift();q.p=Math.max(0,p);return q});
-   let v=0;t.forEach((q,i)=>{q.pre=t[i-1]||null;if(!q.p)return;q.p=pas5?Math.max(Math.round(q.p/5)*5,v?Math.ceil((v*1.1+10)/5)*5:0):Math.max(Math.round(q.p),v?v+Math.max(1,Math.round(v*.06)):0);v=q.p});return t}};
+   let v=0;t.forEach((q,i)=>{q.pre=t[i-1]||null;if(!q.p)return;if(pas5)q.p*=.5+.9*i/(t.length-1);q.p=pas5?Math.max(Math.round(q.p/5)*5,v?Math.ceil((v*1.1+10)/5)*5:0):Math.max(Math.round(q.p),v?v+Math.max(1,Math.round(v*.06)):0);v=q.p});return t}};
 D.trait=(q,M)=>{if(!q.pre)return`M${M} ${M}L${q.x} ${q.y}`;const a=q.pre,X=(a.x+q.x)/2,Y=(a.y+q.y)/2,l=Math.hypot(X-M,Y-M)||1;return`M${a.x} ${a.y}Q${(X+(X-M)/l*22).toFixed(1)} ${(Y+(Y-M)/l*22).toFixed(1)} ${q.x} ${q.y}`};
 D.titre=(V,i,M,co)=>{const a=-Math.PI/2+i*2*Math.PI/V.length;return`<h3 class="vn" style="left:${Math.round(M+Math.cos(a)*122)}px;top:${Math.round(M+Math.sin(a)*122)}px;color:${co}">${V[i][0]}</h3>`};
 D.coeur=(M,f)=>`<circle cx="${M}" cy="${M}" r="58" fill="#160e24" stroke="#5b4674" stroke-width="3"/><path d="M${M} ${M-44}l44 44-44 44-44-44z" fill="#f3e6d6"/><path d="M${M} ${M-32}l32 32-32 32-32-32z" fill="${f}"/>`;
@@ -1926,7 +1926,7 @@ const penderie=()=>{const k=D.M.look,ch=(id,nom,l)=>`<fieldset><legend>${nom}</l
 // ===== Arbre permanent =====
 const A2=[['force','d',320,220,'Force','c',10,12,1.35,'Tous tes coups font plus mal, dès le début.',n=>'+'+n*3+' % de dégâts','deg'],
 ['oeil','d',200,140,'Œil vif','force',5,20,1.5,'Plus de coups critiques.',n=>'+'+n*2+' % de chance','cri'],
-['lame','d',440,140,'Héritage','force',3,60,2.4,'Tu commences chaque partie avec une meilleure arme.',n=>'arme de niveau '+(n+1),'a2'],
+['lame','d',440,140,'Héritage','force',3,120,2.4,'Tu commences chaque partie avec une meilleure arme.',n=>'arme de niveau '+(n+1),'a2'],
 ['coeur','p',200,390,'Cœur solide','c',10,12,1.35,'Tu commences avec plus de vie.',n=>'+'+n*10+' points de vie','vie'],
 ['peau','p',90,450,'Peau dure','coeur',5,20,1.5,'Tu prends moins de dégâts.',n=>'−'+n*3+' % de dégâts reçus','arm'],
 ['pied','p',200,500,'Pied léger','coeur',5,18,1.45,'Tu te déplaces plus vite.',n=>'+'+n*3+' % de vitesse','vit'],
@@ -1950,7 +1950,7 @@ const batir2=z=>{const[X,Y,Z,W]=A2.filter(n=>n.cl===z).map(n=>n.id),LE={X,Y,Z,W}
  ['Héros',s('coeur peau coeur pied soin coeur peau pied coeur soin peau coeur pied'),'p'],
  [z===4?'Invocateur':z===6?'Assassin':D.CL[z].nom,s('Y X Z Y X Z W Y X Z W'),'s'],
  ['Fortune',s('bourse chance ami bourse chance mag ami bourse chance ami mag bourse chance'),'e'],
- ['Destin',s('ame phenix ame ame phenix ame ame'),'e'],['Armes',s('lame lame lame'),'d']];
+ ['Destin',s('ame lame ame phenix lame ame phenix lame'),'e']];
  PA2=D.chemin(V,b2,[1,2,3,4,4],242);pa2=Object.fromEntries(PA2.map(q=>[q.id,q]));const M=PA2.M,H=2*M;$('k2').style.width=$('k2').style.height=H+'px';
  $('k2').innerHTML=`<svg width="${H}" height="${H}" aria-hidden="true">${PA2.map(q=>`<path class="v" id="m-${q.id}" d="${D.trait(q,M)}"/>`).join('')}${D.coeur(M,'#5ab8e0')}</svg>`
  +V.map((v,i)=>D.titre(V,i,M,CO2[v[2]])).join('')
