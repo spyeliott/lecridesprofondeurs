@@ -1,0 +1,2 @@
+Hope you like my work and can make somthing cool it would be nice to see somthing made with this.
+              ccby anthony myers or link back to OGA or my http://www.artstation.com/artist/anthonymyers site any of theses are fine 
