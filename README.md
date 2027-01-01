@@ -19,7 +19,7 @@ En chemin, tu trouveras des salles sombres, une zone de glace, des coffres (parf
 ## Les deux modes
 
 - **Mode Humain** : tu explores le donjon et tu affrontes ses boss.
-- **Mode Monstre** : tu construis ton propre donjon, tu y places tes monstres, et le boss final, c'est toi. Tu peux donner le code de ton donjon à un ami pour qu'il y joue.
+- **Mode Monstre** : tu construis ton propre donjon, tu y places tes monstres, et le boss final, c'est toi. Tes amis peuvent le visiter.
 
 ## Les classes
 
@@ -29,11 +29,29 @@ En chemin, tu trouveras des salles sombres, une zone de glace, des coffres (parf
 | Archer | Dès le début |
 | Barbare | Dès le début |
 | Alchimiste | Dès le début |
-| Faucheur | Dès le début |
+| Faucheur | Battre 3 fois le même boss |
 | Invocateur des eaux | Battre le Poulpe des Abysses |
 | Assassin de cristal | Battre le Hurleur |
+| Horloger du temps | Prendre les 7 récompenses du jour |
+| Bâtisseur | Construire un donjon d'au moins 3 salles, puis l'explorer jusqu'au boss |
+| Cloneur | Ajouter un ami |
 
 Chaque classe a son arme à améliorer, ses pouvoirs, son talent et ses arbres d'améliorations.
+
+Dans un arbre, chaque branche commence par une case, puis se sépare en plusieurs chemins : à toi de choisir. Les armes gardent une seule ligne.
+
+## Les récompenses du jour
+
+Au campement, tu peux prendre un cadeau par jour pendant 7 jours : 10, 20, 30, 40, 50 puis 60 âmes, et la classe Horloger du temps le septième jour. Si tu rates un jour, tu ne perds rien.
+
+## Les quêtes
+
+- Trois petites quêtes changent chaque jour et rapportent quelques âmes.
+- Trois quêtes restent jusqu'à ce que tu les réussisses. Elles débloquent le Faucheur, le Bâtisseur et le Cloneur.
+
+## Les amis
+
+Dans la page Amis du campement, copie ton lien et envoie-le. Ton ami t'ajoute en l'ouvrant, et peut explorer ton donjon. Si tu changes ton donjon, renvoie le lien. Tu peux aussi offrir des âmes à un ami avec un lien cadeau.
 
 ## Les boss
 
